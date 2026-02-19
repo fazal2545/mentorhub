@@ -1,0 +1,99 @@
+/* If you already defined these in Sidebar.css, you can remove :root here */
+:root {
+  --mh-text: rgba(226, 232, 240, 0.92);
+  --mh-muted: rgba(148, 163, 184, 0.78);
+  --mh-border: rgba(148, 163, 184, 0.16);
+  --mh-active: rgba(59, 130, 246, 0.18);
+}
+
+/* Link container */
+.mh-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--mh-text);
+  border: 1px solid transparent;
+  background: transparent;
+  outline: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+/* Hover */
+.mh-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+/* Keyboard focus */
+.mh-item:focus-visible {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* Icon box */
+.mh-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  flex: 0 0 auto;
+}
+
+/* Label + badge row */
+.mh-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mh-label {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badge */
+.mh-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: rgba(226, 232, 240, 0.95);
+}
+
+/* Active dot indicator */
+.mh-pill {
+  margin-left: auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  opacity: 0;
+  background: rgba(59, 130, 246, 0.8);
+}
+
+/* Active state */
+.mh-item.is-active {
+  background: var(--mh-active);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.mh-item.is-active .mh-pill {
+  opacity: 1;
+}
+
+.mh-item.is-active .mh-icon {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.35);
+}

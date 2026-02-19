@@ -1,0 +1,79 @@
+.message-page {
+  max-width: 480px;
+  margin: 40px auto;
+  background: rgba(30,41,59,0.85);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.message-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.message-list {
+  flex: 1;
+  min-height: 180px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.message-item.sent {
+  align-self: flex-end;
+}
+.message-item.received {
+  align-self: flex-start;
+}
+.message-bubble {
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #38bdf8 0%, #a78bfa 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(56,189,248,0.08);
+}
+.message-item.received .message-bubble {
+  background: #1e293b;
+  color: #e5e7eb;
+}
+.message-meta {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+.message-input-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.message-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 15px;
+}
+.send-btn {
+  background: linear-gradient(135deg, #38bdf8 0%, #a78bfa 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.send-btn:hover {
+  background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%);
+}

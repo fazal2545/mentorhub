@@ -1,0 +1,193 @@
+.chat-input-wrapper {
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--color-border);
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+.chat-input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(20px);
+
+  transition: border var(--transition-base), box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.chat-input-container:focus-within {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+/* Left emoji button */
+.emoji-btn {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.06);
+
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  transition: all var(--transition-base);
+}
+
+.emoji-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+
+.emoji-btn:active {
+  transform: scale(0.98);
+}
+
+/* Textarea */
+.chat-input {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  line-height: 1.45;
+
+  padding: 10px 6px 8px;
+  min-height: 42px;
+  max-height: 140px;
+
+  overflow-y: auto;
+}
+
+.chat-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Actions right */
+.input-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attach-btn {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.06);
+
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  transition: all var(--transition-base);
+}
+
+.attach-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+
+.attach-btn:active {
+  transform: scale(0.98);
+}
+
+/* Send button */
+.send-btn {
+  width: 44px;
+  height: 44px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+
+  background: rgba(99, 102, 241, 0.22);
+  color: rgba(255, 255, 255, 0.95);
+
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+
+  transition: all var(--transition-base);
+}
+
+.send-btn:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.32);
+  transform: translateY(-1px);
+}
+
+.send-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+/* Bottom info row */
+.input-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--color-text-tertiary);
+}
+
+.char-count {
+  font-size: 0.78rem;
+  color: var(--color-text-tertiary);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Scrollbar for textarea */
+.chat-input::-webkit-scrollbar {
+  width: 10px;
+}
+.chat-input::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.chat-input::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .chat-input-wrapper {
+    padding: 12px 12px 14px;
+  }
+
+  .hint {
+    display: none;
+  }
+}

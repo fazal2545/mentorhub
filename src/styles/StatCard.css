@@ -1,0 +1,148 @@
+/* You can move these variables to your global CSS if you want */
+:root {
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-bg-2: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text: rgba(226, 232, 240, 0.92);
+  --muted: rgba(148, 163, 184, 0.78);
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+  --primary: #3b82f6;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+.stat-card {
+  position: relative;
+  padding: 1.25rem 1.25rem;
+  border-radius: 18px;
+
+  background: linear-gradient(135deg, var(--card-bg), var(--card-bg-2));
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+
+  color: var(--text);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Header */
+.stat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-head-text {
+  min-width: 0;
+}
+
+.stat-title {
+  margin: 0;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.stat-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Icon */
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 1.25rem;
+  flex: 0 0 auto;
+}
+
+/* Body */
+.stat-body {
+  margin-top: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 850;
+  line-height: 1.05;
+}
+
+/* Trend pill */
+.stat-trend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.stat-trend.up {
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.22);
+}
+
+.stat-trend.down {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+.stat-trend.neutral {
+  color: rgba(148, 163, 184, 0.95);
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* Left accent by variant */
+.stat-card.primary {
+  border-left: 4px solid var(--primary);
+}
+.stat-card.success {
+  border-left: 4px solid var(--success);
+}
+.stat-card.warning {
+  border-left: 4px solid var(--warning);
+}
+.stat-card.danger {
+  border-left: 4px solid var(--danger);
+}
+
+/* Better touch on small screens */
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 1rem;
+  }
+  .stat-value {
+    font-size: 1.7rem;
+  }
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+}

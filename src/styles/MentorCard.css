@@ -1,0 +1,491 @@
+/* ===== Modern Mentor Card ===== */
+
+.mentor-card {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  cursor: default;
+}
+
+.mentor-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.mentor-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.mentor-card-overlay.visible {
+  opacity: 1;
+}
+
+/* Card Header */
+.mentor-card-header {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mentor-avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mentor-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  display: none;
+  /* User requested removal */
+}
+
+.mentor-card:hover .mentor-avatar {
+  transform: scale(1.05);
+}
+
+.mentor-verified-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+.mentor-verified-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mentor-status {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  padding: 4px 10px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 100px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.status-available {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+}
+
+.status-unavailable {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: #ffffff;
+}
+
+/* Mentor Info */
+.mentor-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mentor-name {
+  margin: 0 0 4px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mentor-title {
+  margin: 0 0 6px 0;
+  font-size: 0.9375rem;
+  color: #64748b;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mentor-company {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #94a3b8;
+}
+
+.mentor-company svg {
+  flex-shrink: 0;
+}
+
+/* Expertise Tags */
+.mentor-expertise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.expertise-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #2563eb;
+  transition: all 0.2s ease;
+}
+
+.expertise-tag:hover {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.expertise-more {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #64748b;
+  cursor: default;
+}
+
+/* Stats */
+.mentor-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.stat-item svg {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.stat-count {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Pricing */
+.mentor-pricing {
+  margin-bottom: 16px;
+}
+
+.pricing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.pricing-free {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.pricing-free svg {
+  color: #059669;
+}
+
+/* Actions */
+.mentor-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mentor-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.mentor-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.mentor-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.mentor-btn:active {
+  transform: scale(0.97);
+}
+
+.mentor-btn svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.mentor-btn:hover svg {
+  transform: scale(1.1);
+}
+
+.mentor-btn span,
+.mentor-btn>svg+* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Primary Button */
+.mentor-btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(59, 130, 246, 0.25),
+    0 2px 4px rgba(59, 130, 246, 0.15);
+}
+
+.mentor-btn-primary:hover {
+  box-shadow:
+    0 6px 20px rgba(59, 130, 246, 0.35),
+    0 3px 6px rgba(59, 130, 246, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Secondary Button */
+.mentor-btn-secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border: 2px solid #e2e8f0;
+}
+
+.mentor-btn-secondary:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+/* Disabled Button */
+.mentor-btn-disabled {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.mentor-btn-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.mentor-btn-disabled::before {
+  display: none;
+}
+
+.mentor-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .mentor-card {
+    padding: 20px;
+  }
+
+  .mentor-card-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mentor-avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .mentor-name,
+  .mentor-title,
+  .mentor-company {
+    white-space: normal;
+  }
+
+  .mentor-stats {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .mentor-actions {
+    flex-direction: column;
+  }
+
+  .mentor-btn {
+    width: 100%;
+  }
+}
+
+/* Loading Skeleton (Optional) */
+.mentor-card-skeleton {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-radius: 20px;
+  padding: 24px;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.skeleton-avatar {
+  width: 72px;
+  height: 72px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+}
+
+.skeleton-text {
+  height: 12px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.skeleton-text-short {
+  width: 60%;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .mentor-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .mentor-card:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+
+  .mentor-name {
+    color: #f8fafc;
+  }
+
+  .mentor-title {
+    color: #94a3b8;
+  }
+
+  .mentor-company {
+    color: #64748b;
+  }
+
+  .expertise-tag {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #60a5fa;
+  }
+
+  .mentor-stats {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .stat-item {
+    color: #cbd5e1;
+  }
+
+  .pricing-badge {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
+  }
+
+  .mentor-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
+  }
+
+  .mentor-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}

@@ -1,0 +1,250 @@
+/* ===== Layout Wrapper ===== */
+.cr-wrap{
+  max-width:1200px;
+  margin:0 auto;
+  padding:32px 20px;
+}
+
+/* ===== Top Section ===== */
+.cr-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.cr-title{
+  margin:0;
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:-0.5px;
+  color:#0f172a;
+}
+
+.cr-sub{
+  margin:8px 0 0;
+  color:#64748b;
+  font-size:15px;
+}
+
+/* ===== Buttons ===== */
+.cr-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.cr-btn{
+  border:none;
+  border-radius:14px;
+  padding:11px 18px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:all .25s ease;
+  box-shadow:0 6px 18px rgba(15,23,42,.08);
+}
+
+.cr-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(15,23,42,.12);
+}
+
+.cr-btn:active{
+  transform:scale(.98);
+}
+
+.cr-btn-primary{
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  color:#fff;
+}
+
+.cr-btn-secondary{
+  background:#e2e8f0;
+  color:#0f172a;
+}
+
+.cr-btn-ghost{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  color:#0f172a;
+}
+
+.cr-btn-success{
+  background:linear-gradient(135deg,#16a34a,#15803d);
+  color:#fff;
+}
+
+.cr-btn-danger{
+  background:linear-gradient(135deg,#dc2626,#b91c1c);
+  color:#fff;
+}
+
+.cr-full{width:100%}
+
+/* ===== Sections ===== */
+.cr-section{
+  margin-top:32px;
+}
+
+.cr-section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.cr-h2{
+  margin:0 0 14px;
+  font-size:20px;
+  font-weight:800;
+  color:#0f172a;
+}
+
+.cr-h3{
+  margin:0;
+  font-size:17px;
+  font-weight:800;
+  color:#0f172a;
+}
+
+.cr-muted{
+  color:#64748b;
+  margin:10px 0 0;
+  font-size:14px;
+}
+
+/* ===== Grid ===== */
+.cr-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:18px;
+}
+
+/* ===== Card ===== */
+.cr-card{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 10px 30px rgba(15,23,42,.06);
+  transition:all .3s ease;
+}
+
+.cr-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 45px rgba(15,23,42,.1);
+}
+
+.cr-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.cr-pill{
+  font-size:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:#fff;
+  font-weight:700;
+}
+
+.cr-card-actions{
+  display:flex;
+  gap:12px;
+  margin-top:16px;
+}
+
+/* ===== Empty State ===== */
+.cr-empty{
+  background:linear-gradient(135deg,#f8fafc,#f1f5f9);
+  border:1px dashed #cbd5e1;
+  border-radius:18px;
+  padding:28px;
+  text-align:center;
+}
+
+.cr-empty-title{
+  font-weight:900;
+  font-size:18px;
+  color:#0f172a;
+}
+
+.cr-empty-sub{
+  color:#64748b;
+  margin-top:8px;
+}
+
+/* ===== Modal ===== */
+.cr-modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.6);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:1000;
+}
+
+.cr-modal{
+  width:min(580px,96vw);
+  background:#ffffff;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 30px 60px rgba(0,0,0,.2);
+  animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== Form ===== */
+.cr-form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:12px;
+}
+
+.cr-form input,
+.cr-form select,
+.cr-form textarea{
+  width:100%;
+  padding:13px 14px;
+  border-radius:14px;
+  border:1px solid #cbd5e1;
+  outline:none;
+  font-size:14px;
+  transition:all .25s ease;
+}
+
+.cr-form input:focus,
+.cr-form select:focus,
+.cr-form textarea:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.2);
+}
+
+.cr-modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:14px;
+}
+
+/* ===== Loading ===== */
+.cr-loading{
+  padding:40px;
+  text-align:center;
+  font-weight:700;
+  color:#64748b;
+  font-size:16px;
+}
